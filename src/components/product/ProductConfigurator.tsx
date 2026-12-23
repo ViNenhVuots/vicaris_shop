@@ -73,15 +73,10 @@ function LampProductConfigurator({ productBase }: ConfiguratorProps) {
   const [wood, setWood] = useState<string>("Gỗ me tây");
   const [light, setLight] = useState<string>("LED");
   const [quantity, setQuantity] = useState(1);
-  const [addText, setAddText] = useState(false);
 
   const price = useMemo(() => {
     if (version === "Thắp nến") {
-      let currentPrice = quantity < 50 ? 260000 : 240000;
-      if (addText) {
-        currentPrice += 50000;
-      }
-      return currentPrice;
+      return quantity < 50 ? 260000 : 240000;
     }
 
     let basePrice = 370000;
@@ -109,31 +104,27 @@ function LampProductConfigurator({ productBase }: ConfiguratorProps) {
       currentPrice += 200000;
     }
 
-    if (addText) {
-      currentPrice += 50000;
-    }
-
     return currentPrice;
-  }, [version, size, motif, wood, addText, quantity]);
+  }, [version, size, motif, wood, quantity]);
 
   const totalPrice = price * quantity;
 
   const handleAddToCart = useCallback(() => {
     const isThapNen = version === "Thắp nến";
     const optionsStr = isThapNen
-      ? `Phiên bản: Thắp nến | Kích thước: Nhỏ | Loại đế: Gỗ me tây | Ánh sáng: Nến tealight${addText ? ' | Viết chữ thêm: ' + textSelection : ''}`
-      : `Chữ: ${textSelection} | Kích thước: ${size} | Họa tiết: ${motif} | Loại đế: ${wood} | Ánh sáng: ${light}${addText ? ' | Viết chữ thêm' : ''}`;
+      ? `Phiên bản: Thắp nến | Kích thước: Nhỏ | Loại đế: Gỗ me tây | Ánh sáng: Nến tealight`
+      : `Chữ: ${textSelection} | Kích thước: ${size} | Họa tiết: ${motif} | Loại đế: ${wood} | Ánh sáng: ${light}`;
 
     const cartProduct = {
       ...productBase,
-      id: `${productBase.slug}-${version}-${isThapNen ? '' : textSelection + size + motif + wood + light}${addText ? '-addText' : ''}`.replace(/\s+/g, '-').toLowerCase(),
+      id: `${productBase.slug}-${version}-${isThapNen ? '' : textSelection + size + motif + wood + light}`.replace(/\s+/g, '-').toLowerCase(),
       price,
       name: isThapNen ? `${productBase.name} (Thắp nến)` : `${productBase.name} (${size})`,
       options: optionsStr,
     };
     addItem(cartProduct, quantity);
     toast.success("Đã thêm vào giỏ hàng");
-  }, [addItem, version, textSelection, light, motif, price, productBase, quantity, size, wood, addText]);
+  }, [addItem, version, textSelection, light, motif, price, productBase, quantity, size, wood]);
 
   const formattedTotal = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(totalPrice);
 
@@ -260,22 +251,6 @@ function LampProductConfigurator({ productBase }: ConfiguratorProps) {
                 />
               </motion.div>
             )}
-
-            {/* Additional Options */}
-            <div className="mt-4">
-              <label className="flex items-center gap-3 p-3 border rounded-lg cursor-pointer transition-all duration-300 hover:bg-brand-paper">
-                <div className="relative flex items-center">
-                  <input
-                    type="checkbox"
-                    checked={addText}
-                    onChange={(e) => setAddText(e.target.checked)}
-                    className="peer h-5 w-5 cursor-pointer appearance-none rounded border border-gray-300 checked:border-brand-yellow checked:bg-brand-yellow transition-all"
-                  />
-                  <Check size={14} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-brand-brown opacity-0 peer-checked:opacity-100 pointer-events-none" strokeWidth={3} />
-                </div>
-                <span className="text-sm text-gray-700 font-medium">Viết chữ thêm (50.000đ)</span>
-              </label>
-            </div>
           </fieldset>
         )}
 

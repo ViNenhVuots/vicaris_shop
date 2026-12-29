@@ -38,6 +38,7 @@ export const products: ProductData[] = [
     images: [
       "/images/products/den-thien/album/anh001.jpg",
       "/images/products/den-thien/album/anh01.jpg",
+      "/images/products/den-thien/album/anh_mat_thuong_nhin_doi.jpg",
       "/images/products/den-thien/album/anh1.jpg",
       "/images/products/den-thien/album/anh2.jpg",
       "/images/products/den-thien/album/anh3.jpg",
